@@ -3,7 +3,11 @@
   "info": {
     "title": "UNIVEER, contrat proposé pour la mise en service",
     "version": "0.1.0",
-    "description": "Spécification de conception. Aucun serveur n’est déployé. Échanges HTTPS. Accès public en lecture du catalogue et en écriture de demandes, sans consultation des contacts. Limitation de débit et validation des champs côté serveur. Les exemples utilisent des données fictives."
+    "description": "Spécification de conception. Aucune API n’est déployée. Échanges HTTPS. Accès public en lecture du catalogue et en écriture de demandes, sans consultation des contacts. Limitation de débit et validation des champs côté serveur. Les exemples utilisent des données fictives."
+  },
+  "externalDocs": {
+    "description": "Vitrine UNIVEER. Les routes de cette spécification restent à développer.",
+    "url": "https://univeer.vercel.app/"
   },
   "paths": {
     "/api/jeux": {

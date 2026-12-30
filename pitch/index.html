@@ -24,6 +24,7 @@ section:has(.plein):after{content:"";position:absolute;inset:0;background:linear
 header,div{position:relative;z-index:1}
 .symbole{width:40cqw;filter:brightness(0) invert(1)}
 .signature{width:76cqw;margin:6cqw auto 0;filter:brightness(0) invert(1)}
+.fin a{font-size:5.2cqw;letter-spacing:.015em;text-underline-offset:.2em;color:inherit}
 .fin div{display:grid;justify-items:center;text-align:center}
 .écran{width:48cqw;margin:1cqw auto;box-shadow:0 2cqw 6cqw #022b3a24}
 .folio{font-size:3.5cqw;line-height:1.55}
@@ -38,7 +39,7 @@ header,div{position:relative;z-index:1}
 <section><img class="plein" src="../public/media/souvenirs.jpg"><header><img src="../public/media/mot.svg">07 / 10</header><div><h1>Un souvenir ouvre le coffre.</h1><p>Pour une crémaillère, nous cachons les indices dans vos photos de famille et vos récits de voyage.</p></div></section>
 <section class="clair"><header><img src="../public/media/mot.svg">08 / 10</header><img class="écran" src="../docs/telephone.png"><div><h1>Sept jeux au choix.</h1><p>Sur le site, ouvrez une fiche pour découvrir votre mission.</p></div></section>
 <section><header><img src="../public/media/mot.svg">09 / 10</header><img class="écran" src="../docs/assistant.png"><div><h1>25 invités à Cannes ?</h1><p>L’assistant propose un jeu et prépare votre demande de devis.</p></div></section>
-<section class="fin"><header>CANNES<span>10 / 10</span></header><div><img class="symbole" src="../public/media/symbole.svg"><img class="signature" src="../public/media/mot.svg"></div><div><h1>Et si vous écrivez votre histoire ?</h1></div><p class="folio">Célia Ulmet, Nawar Lafquih et Yasmine Zennouhi<br>IUT Nice Côte d’Azur, campus de Cannes<br>Vues du film de Nawar Lafquih et photos Pexels</p></section>
+<section class="fin"><header>CANNES<span>10 / 10</span></header><div><img class="symbole" src="../public/media/symbole.svg"><img class="signature" src="../public/media/mot.svg"></div><div><h1>Et si vous écrivez votre histoire ?</h1><a href="https://univeer.vercel.app/">univeer.vercel.app</a></div><p class="folio">Célia Ulmet, Nawar Lafquih et Yasmine Zennouhi<br>IUT Nice Côte d’Azur, campus de Cannes<br>Vues du film de Nawar Lafquih et photos Pexels</p></section>
 </main>
 <script>
 const frames=[...document.querySelectorAll('section')]

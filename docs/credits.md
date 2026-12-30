@@ -1,5 +1,7 @@
 # Crédits
 
+[Site UNIVEER](https://univeer.vercel.app/)  /  [Voir le film](https://univeer.vercel.app/#film)
+
 Nawar Lafquih a réalisé [le film de 20 secondes](../public/media/univeer-nawar.mp4) et [l’affiche](../public/media/affiche-univeer.jpg). Les vues du camion et du couloir sont extraites du film. Les pistes vidéo et audio d’origine sont conservées dans le MP4.
 
 Le logo a été redessiné en SVG à partir du visuel UNIVEER fourni par le groupe. Le portrait réunit les trois étudiantes du projet. Les photos d’illustration proviennent de Pexels.

@@ -1,16 +1,18 @@
 # UNIVEER
 
+**[Ouvrir univeer.vercel.app](https://univeer.vercel.app/)**  /  [Le film](https://univeer.vercel.app/#film)  /  [L’équipe](https://univeer.vercel.app/equipe.html)  /  [Devis et contact](https://univeer.vercel.app/contact.html)
+
 **Des jeux immersifs sur mesure pour les événements à Cannes.** Dans Gladis, un joueur guide ses partenaires vers la sortie. Dans Alonis, deux suspects doivent donner le même alibi. Le site présente sept jeux, deux exemples de scénarios et les trois étudiantes qui portent le projet.
 
 ![Accueil UNIVEER sur ordinateur, avec une enquête à la loupe](docs/accueil.png)
 
-## Déployer sur Vercel
+## Publication automatique sur Vercel
 
-Le propriétaire du dépôt **celiaaaulmet2812/univeer** peut l’importer depuis GitHub dans [Vercel](https://vercel.com/new). Conserver la racine `./`. Le fichier [vercel.json](vercel.json) sélectionne **Other** et publie uniquement `public/`. Aucune installation, compilation ou variable d’environnement à configurer. La branche de production est `main`.
+Le dépôt GitHub est relié à [univeer.vercel.app](https://univeer.vercel.app/). Vercel suit la branche `main` et publie le contenu de `public/` selon [vercel.json](vercel.json). Le site ne nécessite ni installation de dépendances, ni compilation, ni variable d’environnement.
 
-Pour un dépôt privé sur le forfait Hobby, vérifier [le compte qui signe le commit et les droits d’import](docs/publication.md#si-le-dépôt-reste-privé). Le guide couvre aussi le contrôle du film, des liens et du mode hors connexion.
+Le [guide de publication](docs/publication.md) explique comment contrôler un déploiement et vérifier les droits du compte utilisé.
 
-## Essayer le site
+## Essayer le site en local
 
 Ouvrir `public/index.html` dans un navigateur. Les photos, les polices et les scripts sont fournis dans le dépôt. Pour essayer l’application installable et la mise en cache, lancer le serveur local avec Node.js 22 ou plus récent.
 
@@ -36,7 +38,9 @@ Le formulaire affiche une confirmation locale. Aucun message n’est envoyé à 
 
 ## Installer UNIVEER
 
-Depuis l’adresse HTTPS de la vitrine, choisir **Installer l’application** dans le menu mobile ou en bas de page. Sur iPhone et iPad, ouvrir Safari et utiliser le menu de partage pour ajouter le site à l’écran d’accueil. Sur Android, confirmer l’installation proposée par Chrome. Lors de la première ouverture, laisser les fichiers se charger avant de couper la connexion.
+[<img src="docs/qr-site.svg" alt="QR code pour ouvrir univeer.vercel.app" width="148">](https://univeer.vercel.app/)
+
+Depuis [la vitrine](https://univeer.vercel.app/), choisir **Installer l’application** dans le menu mobile ou en bas de page. Sur iPhone et iPad, ouvrir Safari et utiliser le menu de partage pour ajouter le site à l’écran d’accueil. Sur Android, confirmer l’installation proposée par Chrome. Lors de la première ouverture, laisser les fichiers se charger avant de couper la connexion.
 
 Le navigateur conserve les pages, les scripts, les images et les polices. Le service worker exclut les réponses des visiteurs du cache. Les choix du jeu rejoignent le formulaire dans le fragment de l’adresse, après le signe `#`.
 
@@ -69,7 +73,7 @@ Voir le [guide de mise en ligne](docs/publication.md) et les [crédits des image
 
 ## Film et affiche de Nawar Lafquih
 
-La page d’accueil présente [l’affiche](public/media/affiche-univeer.jpg) et [le film de 20 secondes](public/media/univeer-nawar.mp4) dans la rubrique « Le film ». La lecture commence au clic. Les médias sont disponibles hors connexion après la première visite.
+[La page d’accueil](https://univeer.vercel.app/#film) présente [l’affiche](public/media/affiche-univeer.jpg) et [le film de 20 secondes](public/media/univeer-nawar.mp4) dans la rubrique « Le film ». La lecture commence au clic. Les médias sont disponibles hors connexion après la première visite.
 
 ## Pitch vidéo
 

@@ -1,4 +1,6 @@
-# Mettre la vitrine en ligne
+# Publier une mise à jour d’UNIVEER
+
+Le site public est [https://univeer.vercel.app/](https://univeer.vercel.app/). Pour le présenter ou l’installer, utiliser cette adresse.
 
 ## Préparer une version
 
@@ -7,16 +9,19 @@
 3. Lancer `npm test`. Vérifier aussi les deux exemples, le formulaire de message et l’impression sur un navigateur.
 4. Vérifier les droits de diffusion du portrait d’équipe et valider les mentions légales pour le titulaire et l’hébergeur retenus. Les coordonnées privées du groupe et les documents internes restent hors du dépôt.
 
-## Déployer avec Vercel
+## Déploiement automatique
 
-1. Dans [New Project](https://vercel.com/new), se connecter avec `celiaaaulmet2812`, propriétaire du dépôt personnel `univeer`. Autoriser l’application GitHub de Vercel pour ce dépôt, puis choisir **Import**. Un collaborateur peut envoyer du code, mais seul le propriétaire peut connecter ce dépôt.
-2. Conserver **Root Directory** sur `./` pour que Vercel lise [vercel.json](../vercel.json). Le préréglage est **Other**. Le dossier de sortie est `public`. L’installation et la compilation sont désactivées. Ne saisir ni commande ni secret.
-3. Choisir **Deploy**. Dans les réglages de production, vérifier que la branche suivie est `main`. Les fichiers de test, la documentation et le pitch restent sur GitHub.
-4. Tester les adresses `/`, `/equipe.html`, `/contact.html` et `/#film`. Avancer dans la vidéo, puis la fermer. Une adresse inconnue doit renvoyer une erreur 404.
+Le projet Vercel est relié à la branche `main` de `celiaaaulmet2812/univeer`. Après avoir envoyé les modifications sur GitHub, vérifier l’état du déploiement Vercel associé au commit. Une fois le déploiement réussi, contrôler les pages sur l’adresse publique.
 
-### Si le dépôt reste privé
+- [Accueil](https://univeer.vercel.app/) et [film de Nawar](https://univeer.vercel.app/#film). Lancer la vidéo et la fermer.
+- [Équipe](https://univeer.vercel.app/equipe.html). Vérifier le portrait et les trois présentations.
+- [Devis](https://univeer.vercel.app/contact.html). Ouvrir une fiche de jeu puis vérifier le jeu présélectionné sur le formulaire.
 
-Sur le forfait Hobby, l’auteur du commit doit être le titulaire du projet Vercel. Associer GitHub au même compte dans **Login Connections**. Si le dernier commit vient d’un collaborateur, le propriétaire peut modifier le [README sur GitHub](https://github.com/celiaaaulmet2812/univeer/edit/main/README.md), par exemple pour renseigner le nom du projet Vercel qu’il a choisi, puis enregistrer la modification sur `main` avec son compte. Pour les évolutions suivantes, le propriétaire peut intégrer les contributions par un commit de fusion créé sous son compte.
+Le fichier [vercel.json](../vercel.json) utilise la racine `./`, le préréglage **Other** et le dossier de sortie `public`. L’installation et la compilation sont désactivées. Les documents de travail et les sources du pitch restent hors du site.
+
+### Accès au dépôt privé
+
+En cas de refus lié à l’auteur du commit, vérifier que le compte GitHub est associé à Vercel dans **Login Connections**. Sur le forfait Hobby, l’auteur du commit doit être le titulaire du projet Vercel.
 
 Voir les [droits d’import GitHub](https://vercel.com/docs/git/vercel-for-github) et les [règles de déploiement des dépôts privés](https://vercel.com/docs/git).
 
@@ -30,10 +35,10 @@ Le fichier `netlify.toml` publie également `public/`. Le fichier `public/_heade
 
 ## Vérification après publication
 
-- Ouvrir l’adresse HTTPS du site. Vérifier que le manifeste renvoie du JSON et que `sw.js` renvoie du JavaScript, sans redirection vers une page de connexion.
+- Ouvrir [univeer.vercel.app](https://univeer.vercel.app/). Vérifier que le manifeste renvoie du JSON et que `sw.js` renvoie du JavaScript, sans redirection vers une page de connexion.
 - Sur un téléphone, installer l’application et l’ouvrir une première fois en ligne. En mode avion, ouvrir l’équipe, lancer une conversation et vérifier le transfert au devis.
 - Une nouvelle version s’active après fermeture des onglets et fenêtres utilisant la précédente. Contrôler aussi le retour en ligne.
-- En cas de changement de domaine, l’application déjà installée reste liée au domaine initial. Prévoir une nouvelle installation. Le QR du dossier ouvre la [page Google Sites du groupe](https://sites.google.com/view/univeer/accueil). Y actualiser le lien de la vitrine si nécessaire.
+- En cas de changement de domaine, l’application déjà installée reste liée au domaine initial. Prévoir une nouvelle installation. La page 81 contient deux QR codes. L’un ouvre [la vitrine](https://univeer.vercel.app/), l’autre donne accès aux [outils du groupe](https://sites.google.com/view/univeer/accueil).
 
 ## Avant d’accepter de vraies demandes
 
