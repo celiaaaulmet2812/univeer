@@ -21,7 +21,11 @@ Le fichier [vercel.json](../vercel.json) utilise la racine `./`, le préréglage
 
 ### Accès au dépôt privé
 
-En cas de refus lié à l’auteur du commit, vérifier que le compte GitHub est associé à Vercel dans **Login Connections**. Sur le forfait Hobby, l’auteur du commit doit être le titulaire du projet Vercel.
+Ce dépôt privé utilise le forfait Hobby. Vercel vérifie l’auteur du commit sur `main`. Pour publier depuis le compte de Célia, vérifier que le compte GitHub `celiaaaulmet2812` figure dans [les réglages de connexion Vercel](https://vercel.com/account/settings/authentication).
+
+Avant de publier depuis un nouveau poste, vérifier l’identité avec `git var GIT_AUTHOR_IDENT`. L’adresse doit être associée au compte GitHub de la personne qui crée le commit. Les contributions des autres membres peuvent passer par une demande de fusion. Célia peut les relire et créer le commit de fusion avec son compte.
+
+Dans [les déploiements du projet](https://vercel.com/univeer/univeer/deployments), vérifier que le déploiement de production porte le même identifiant de commit que `git rev-parse --short HEAD` et que son état est **Ready**.
 
 Voir les [droits d’import GitHub](https://vercel.com/docs/git/vercel-for-github) et les [règles de déploiement des dépôts privés](https://vercel.com/docs/git).
 
