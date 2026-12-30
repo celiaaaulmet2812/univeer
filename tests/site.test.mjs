@@ -80,6 +80,7 @@ test('Le plan du site reprend les adresses de référence des trois pages', asyn
 test('La rubrique entreprise ouvre le devis de séminaire avec Gladis', async t => {
   const page = await open(t, '#entreprise')
   await page.locator('#entreprise a').click()
+  await page.waitForURL(/contact\.html\?jeu=Gladis/, {waitUntil:'load'})
   assert.equal(await page.locator('select[name=occasion]').inputValue(), 'Séminaire')
   assert.equal(await page.locator('select[name=jeu]').inputValue(), 'Gladis')
 })
