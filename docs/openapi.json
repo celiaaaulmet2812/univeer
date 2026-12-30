@@ -1,0 +1,420 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UNIVEER, contrat proposé pour la mise en service",
+    "version": "0.1.0",
+    "description": "Spécification de conception. Aucun serveur n’est déployé. Échanges HTTPS. Accès public en lecture du catalogue et en écriture de demandes, sans consultation des contacts. Limitation de débit et validation des champs côté serveur. Les exemples utilisent des données fictives."
+  },
+  "paths": {
+    "/api/jeux": {
+      "get": {
+        "summary": "Consulter les trames et les deux exemples",
+        "responses": {
+          "200": {
+            "description": "Catalogue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Jeu"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/estimations": {
+      "post": {
+        "summary": "Estimer la prestation à partir de la grille HT",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Calcul"
+              },
+              "example": {
+                "profil": "professionnel",
+                "duree": "3 heures",
+                "preparation": "une demi-journée"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Montant indicatif ou étude personnalisée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Données invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop de demandes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service temporairement indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demandes": {
+      "post": {
+        "summary": "Transmettre un message ou solliciter un devis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Demande"
+              },
+              "example": {
+                "type": "devis",
+                "nom": "Camille Exemple",
+                "email": "camille@example.org",
+                "occasion": "Séminaire",
+                "jeu": "Gladis",
+                "lieu": "Cannes",
+                "nombre": 25,
+                "duree": "3 heures"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Demande enregistrée. Aucune réservation automatique.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Données invalides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop de demandes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service temporairement indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Jeu": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string",
+            "enum": [
+              "Gladis",
+              "Amonis",
+              "Passageris",
+              "Alonis",
+              "Veritis",
+              "Chalis",
+              "Casis",
+              "The Banker",
+              "Bienvenue chez nous"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "categorie": {
+            "enum": [
+              "trame",
+              "exemple"
+            ]
+          }
+        },
+        "required": [
+          "nom",
+          "description",
+          "categorie"
+        ],
+        "additionalProperties": false
+      },
+      "Calcul": {
+        "type": "object",
+        "properties": {
+          "profil": {
+            "enum": [
+              "particulier",
+              "professionnel"
+            ]
+          },
+          "duree": {
+            "enum": [
+              "2 heures",
+              "3 heures",
+              "Une demi-journée",
+              "Une journée",
+              "2 jours",
+              "3 jours",
+              "hors grille"
+            ]
+          },
+          "preparation": {
+            "enum": [
+              "une demi-journée",
+              "1 jour",
+              "2 jours",
+              "3 jours",
+              "4 jours",
+              "5 jours",
+              "6 jours",
+              "7 jours",
+              "2 semaines",
+              "3 semaines",
+              "1 mois"
+            ]
+          }
+        },
+        "required": [
+          "profil",
+          "duree",
+          "preparation"
+        ],
+        "additionalProperties": false
+      },
+      "Estimation": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "const": "indicatif"
+              },
+              "montantHT": {
+                "type": "number",
+                "minimum": 0
+              },
+              "devise": {
+                "const": "EUR"
+              }
+            },
+            "required": [
+              "mode",
+              "montantHT",
+              "devise"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "const": "sur_devis"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "examples": [
+          {
+            "mode": "indicatif",
+            "montantHT": 950,
+            "devise": "EUR"
+          },
+          {
+            "mode": "sur_devis"
+          }
+        ]
+      },
+      "Demande": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "message",
+              "devis"
+            ]
+          },
+          "nom": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "format": "email"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "occasion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "jeu": {
+            "enum": [
+              "Gladis",
+              "Amonis",
+              "Passageris",
+              "Alonis",
+              "Veritis",
+              "Chalis",
+              "Casis",
+              "The Banker",
+              "Bienvenue chez nous",
+              "À imaginer ensemble"
+            ]
+          },
+          "lieu": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "nombre": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "duree": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 35
+          }
+        },
+        "required": [
+          "type",
+          "nom",
+          "email"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "type": {
+              "const": "message"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "message"
+          ]
+        }
+      },
+      "Dossier": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "statut": {
+            "const": "reçue"
+          }
+        },
+        "required": [
+          "reference",
+          "statut"
+        ],
+        "additionalProperties": false
+      },
+      "Erreur": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
