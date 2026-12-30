@@ -1,5 +1,6 @@
 import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { chromium } from 'playwright'
 import { serve } from '../serveur.mjs'
@@ -36,6 +37,22 @@ async function open(t, path = '', width = 390) {
   await page.waitForFunction(() => navigator.serviceWorker.controller)
   return page
 }
+
+test('Vercel publie le site statique et préserve le manifeste et les mises à jour', async () => {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
+  assert.equal(config.framework, null)
+  assert.equal(config.outputDirectory, 'public')
+  assert.equal(config.buildCommand, '')
+  assert.equal(config.installCommand, '')
+  assert.equal(config.cleanUrls, false)
+  const header = (path, key) => config.headers.find(rule => rule.source === path)
+    ?.headers.find(field => field.key === key)?.value
+  assert.equal(header('/app.webmanifest', 'Content-Type'), 'application/manifest+json')
+  assert.equal(header('/sw.js', 'Cache-Control'), 'no-cache')
+  for (const path of ['/', '/equipe.html', '/contact.html', '/sw.js', '/app.webmanifest']) {
+    assert.equal((await fetch(root + path.slice(1))).status, 200, path)
+  }
+})
 
 test('Le serveur ne publie que les fichiers du site', async () => {
   for (const path of ['.git/config','docs/openapi.json','package.json','_headers']) {

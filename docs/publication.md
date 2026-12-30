@@ -9,10 +9,18 @@
 
 ## Déployer avec Vercel
 
-1. Dans [New Project](https://vercel.com/new), choisir le compte GitHub qui a accès à `celiaaaulmet2812/univeer`, puis **Import**. Si le dépôt manque, son propriétaire peut autoriser l’application GitHub de Vercel pour ce seul dépôt.
+1. Dans [New Project](https://vercel.com/new), se connecter avec `celiaaaulmet2812`, propriétaire du dépôt personnel `univeer`. Autoriser l’application GitHub de Vercel pour ce dépôt, puis choisir **Import**. Un collaborateur peut envoyer du code, mais seul le propriétaire peut connecter ce dépôt.
 2. Conserver **Root Directory** sur `./` pour que Vercel lise [vercel.json](../vercel.json). Le préréglage est **Other**. Le dossier de sortie est `public`. L’installation et la compilation sont désactivées. Ne saisir ni commande ni secret.
 3. Choisir **Deploy**. Dans les réglages de production, vérifier que la branche suivie est `main`. Les fichiers de test, la documentation et le pitch restent sur GitHub.
 4. Tester les adresses `/`, `/equipe.html`, `/contact.html` et `/#film`. Avancer dans la vidéo, puis la fermer. Une adresse inconnue doit renvoyer une erreur 404.
+
+### Si le dépôt reste privé
+
+Sur le forfait Hobby, l’auteur du commit doit être le titulaire du projet Vercel. Associer GitHub au même compte dans **Login Connections**. Si le dernier commit vient d’un collaborateur, le propriétaire peut modifier le [README sur GitHub](https://github.com/celiaaaulmet2812/univeer/edit/main/README.md), par exemple pour renseigner le nom du projet Vercel qu’il a choisi, puis enregistrer la modification sur `main` avec son compte. Pour les évolutions suivantes, le propriétaire peut intégrer les contributions par un commit de fusion créé sous son compte.
+
+Voir les [droits d’import GitHub](https://vercel.com/docs/git/vercel-for-github) et les [règles de déploiement des dépôts privés](https://vercel.com/docs/git).
+
+### Hébergement
 
 Les mentions d’hébergement indiquent Vercel sur le domaine de production et Netlify pour une adresse en `.netlify.app`. En cas de migration vers un autre service, mettre à jour les mentions sur les trois pages et le choix de l’hébergeur dans `site.js`.
 

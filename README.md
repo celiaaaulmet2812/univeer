@@ -6,9 +6,9 @@
 
 ## Déployer sur Vercel
 
-Dans [Vercel](https://vercel.com/new), importer **celiaaaulmet2812/univeer** depuis GitHub et conserver la racine `./`. Le fichier [vercel.json](vercel.json) sélectionne **Other** et publie uniquement `public/`. Aucune installation, compilation ou variable d’environnement à configurer. La branche de production est `main`.
+Le propriétaire du dépôt **celiaaaulmet2812/univeer** peut l’importer depuis GitHub dans [Vercel](https://vercel.com/new). Conserver la racine `./`. Le fichier [vercel.json](vercel.json) sélectionne **Other** et publie uniquement `public/`. Aucune installation, compilation ou variable d’environnement à configurer. La branche de production est `main`.
 
-Voir le [guide de publication](docs/publication.md) pour le contrôle du film, des liens et du mode hors connexion.
+Pour un dépôt privé sur le forfait Hobby, vérifier [le compte qui signe le commit et les droits d’import](docs/publication.md#si-le-dépôt-reste-privé). Le guide couvre aussi le contrôle du film, des liens et du mode hors connexion.
 
 ## Essayer le site
 
