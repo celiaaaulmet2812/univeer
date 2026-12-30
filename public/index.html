@@ -26,6 +26,7 @@
     <a href="index.html" class="brand" aria-label="UNIVEER, accueil"><span class="orbit"></span><span class="word"></span></a>
     <nav id="navigation" aria-label="Navigation principale">
       <a href="index.html" class="mobile-home">Accueil</a>
+      <a href="index.html#film">Le film</a>
       <a href="index.html#experiences">Les expériences</a>
       <a href="equipe.html">L’équipe</a>
       <a href="contact.html" class="mobile-contact">Devis et contact</a>
@@ -60,9 +61,28 @@
   </svg><span class="orbit"></span>
 </div>
       <div class="foot-cover">
-        <a href="#experiences" class="scroll"><svg aria-hidden="true" viewBox="0 0 34 16"><path d="M1 8h31M25 1l7 7-7 7"/></svg> Découvrir</a>
+        <a href="#film" class="scroll"><svg aria-hidden="true" viewBox="0 0 34 16"><path d="M1 8h31M25 1l7 7-7 7"/></svg> Découvrir</a>
         <button data-chat><svg aria-hidden="true" viewBox="0 0 28 26"><path d="M13.7 2C7.2 2 2 6.4 2 12c0 3.1 1.5 5.2 3.9 7.3L4.6 24l6.3-2.6C19 23 26 18.5 26 12S20.6 2 13.7 2Z"/><path d="M8.2 12h.2m5.5 0h.2m5.5 0h.2" stroke-width="2.4" stroke-linecap="round"/></svg>Parler à l’assistant</button>
       </div>
+    </section>
+    <section id="film" aria-labelledby="titre-film">
+      <a class="poster" href="media/affiche-univeer.jpg" target="_blank" rel="noopener" aria-label="Voir l’affiche de Nawar Lafquih en grand">
+        <img src="media/affiche-univeer.jpg" width="1415" height="2000" alt="Le conteneur UNIVEER ouvert sur une salle des coffres éclairée de bleu et de violet" loading="lazy">
+      </a>
+      <div>
+        <p class="eyebrow">Le film UNIVEER</p>
+        <h2 id="titre-film">Derrière les portes.</h2>
+        <p id="histoire-film">Un camion traverse la nuit. Les portes du conteneur s’ouvrent sur une salle des coffres. Au bout du couloir, la première énigme vous attend.</p>
+        <button id="voir-film" class="text-link" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5 20 12 6 20.5Z"/></svg>Voir le film · 20 s
+        </button>
+        <p class="byline">Film et affiche de Nawar Lafquih</p>
+      </div>
+      <dialog id="projection" aria-label="Le film UNIVEER">
+        <button class="close" aria-label="Fermer le film"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg></button>
+        <video playsinline controls preload="none" aria-describedby="histoire-film" src="media/univeer-nawar.mp4" poster="media/affiche-univeer.jpg"></video>
+        <a href="media/univeer-nawar.mp4">Ouvrir la vidéo directement</a>
+      </dialog>
     </section>
     <section id="experiences" class="examples">
       <div class="example-visual">
@@ -143,7 +163,7 @@
     <p>Le formulaire prépare votre récapitulatif dans le navigateur. Les coordonnées et les messages ne sont pas transmis à l’équipe. L’assistant fonctionne sur votre appareil. Fermez l’onglet pour quitter la conversation. Seuls les fichiers du site sont mis en cache pour la consultation hors connexion. Les PDF que vous enregistrez restent sous votre contrôle.</p>
     <p>La vitrine ne dépose aucun cookie publicitaire ou de mesure d’audience. L’hébergeur peut traiter des données de connexion, dont l’adresse IP, pour servir et sécuriser le site. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Confidentialité chez Netlify</a></p>
     <h3>Crédits</h3>
-    <p>Logo et portrait de l’équipe, projet UNIVEER. Photographies d’illustration sous <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">licence Pexels</a> par <a href="https://www.pexels.com/photo/photo-of-detective-decoding-characters-7319078/" target="_blank" rel="noopener noreferrer">cottonbro studio</a>, <a href="https://www.pexels.com/photo/a-group-of-people-playing-cards-in-a-dark-room-8551079/" target="_blank" rel="noopener noreferrer">Pavel Danilyuk</a>, <a href="https://www.pexels.com/photo/people-holding-a-playing-cards-8762319/" target="_blank" rel="noopener noreferrer">Kevin Malik</a>, <a href="https://www.pexels.com/photo/vintage-security-deposit-boxes-with-keys-33588626/" target="_blank" rel="noopener noreferrer">Kosart Studio</a>, <a href="https://www.pexels.com/photo/vintage-family-photo-collection-and-memories-34384409/" target="_blank" rel="noopener noreferrer">fish socks</a>.</p>
+    <p>Film et affiche de Nawar Lafquih. Logo et portrait de l’équipe, projet UNIVEER. Photographies d’illustration sous <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">licence Pexels</a> par <a href="https://www.pexels.com/photo/photo-of-detective-decoding-characters-7319078/" target="_blank" rel="noopener noreferrer">cottonbro studio</a>, <a href="https://www.pexels.com/photo/a-group-of-people-playing-cards-in-a-dark-room-8551079/" target="_blank" rel="noopener noreferrer">Pavel Danilyuk</a>, <a href="https://www.pexels.com/photo/people-holding-a-playing-cards-8762319/" target="_blank" rel="noopener noreferrer">Kevin Malik</a>, <a href="https://www.pexels.com/photo/vintage-security-deposit-boxes-with-keys-33588626/" target="_blank" rel="noopener noreferrer">Kosart Studio</a>, <a href="https://www.pexels.com/photo/vintage-family-photo-collection-and-memories-34384409/" target="_blank" rel="noopener noreferrer">fish socks</a>.</p>
     <p>Caractères Cormorant Infant et Hanken Grotesk, sous licence SIL Open Font License.</p>
   </dialog>
   <dialog id="chat" aria-labelledby="titre-chat">

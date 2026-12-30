@@ -32,6 +32,21 @@ document.querySelectorAll('[data-legal]').forEach(button => {
   }
 })
 
+const projection = document.querySelector('#projection')
+if (projection) {
+  const film = projection.querySelector('video')
+  document.querySelector('#voir-film').onclick = () => {
+    projection.showModal()
+    film.play().catch(error => {
+      if (error.name !== 'AbortError') console.error('Lecture du film impossible', error)
+    })
+  }
+  projection.addEventListener('close', () => {
+    film.pause()
+    film.currentTime = 0
+  })
+}
+
 function setupGallery(gallery) {
   const frame = gallery.querySelector('.shots')
   const slides = [

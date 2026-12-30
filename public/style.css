@@ -96,6 +96,24 @@ p {max-width:45ch;text-wrap:pretty}
 .intro h1,.team-page h1,.invitation h1 {animation:arrive .65s ease-out}
 .intro .description,.intro .cta {animation:arrive .65s .12s ease-out backwards}
 .examples,.directory,.team-page,.contact-page {display:grid;align-items:center;padding:clamp(86px,9vw,180px) var(--gutter);gap:9vw;grid-template-columns:1fr 1fr}
+#film {display:grid;grid-template-columns: minmax(0, .9fr) 1fr;align-items:center;gap:9vw;padding:clamp(70px,8vw,130px) var(--gutter);background:var(--ivory)}
+#film .poster {display:block;max-width:480px;justify-self:center}
+#film img {display:block}
+#titre-film {margin:24px 0 30px;max-width:10ch}
+#histoire-film {max-width:37ch}
+#voir-film {margin:28px 0 22px;gap:14px}
+#voir-film svg {width:18px}
+#film .byline {color:#465f69;font-size:13px}
+#projection {background:#061a24;color:var(--ivory);width:min(94vw,46svh);max-height:96svh;padding:0}
+#projection::backdrop {background:rgb(0 11 20 / .87)}
+#projection .close {position:absolute;top:10px;right:10px;z-index:1;background:rgb(0 11 20 / .68);color:white;border-radius:50%}
+#projection video {display:block;width:100%;aspect-ratio:480/854;object-fit:contain}
+#projection a {display:block;padding:10px;text-align:center;text-decoration:underline;font-size:13px}
+@media (max-width:700px){
+  #film {grid-template-columns:1fr;padding-block:48px;gap:32px}
+  #titre-film {font-size:clamp(43px,12vw,70px);margin:14px 0 20px;max-width:none}
+  #film .poster {width:min(75vw,335px)}
+}
 .examples {background:var(--ink);color:var(--ivory);scroll-margin-top:-12px}
 .example-visual img {aspect-ratio: .95;object-position:center;animation:arrive .6s}
 .stories .eyebrow {color:var(--mist)}

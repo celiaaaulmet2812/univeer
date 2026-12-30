@@ -61,6 +61,10 @@ Les [tests](tests/site.test.mjs) couvrent l’accès aux fichiers publics, les t
 
 Voir le [guide de mise en ligne](docs/publication.md) et les [crédits des images et polices](docs/credits.md).
 
+## Film et affiche de Nawar Lafquih
+
+La page d’accueil présente [l’affiche](public/media/affiche-univeer.jpg) et [le film de 20 secondes](public/media/univeer-nawar.mp4) dans la rubrique « Le film ». La lecture commence au clic. Les médias sont disponibles hors connexion après la première visite.
+
 ## Pitch vidéo
 
 Ouvrir [le montage vertical](pitch/index.html) directement dans le navigateur. Les dix plans défilent en une minute. Les textes, le minutage et la composition sont dans ce fichier. Les photos et captures réutilisent les ressources déjà présentes dans le dépôt.

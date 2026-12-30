@@ -7,7 +7,7 @@ const root = new URL('./public/', import.meta.url)
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'text/javascript; charset=utf-8', '.webmanifest':'application/manifest+json',
-  '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml',
+  '.mp4':'video/mp4', '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml',
   '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8'
 }
 

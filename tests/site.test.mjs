@@ -120,3 +120,19 @@ test('Hors connexion, l’assistant prépare le devis à partir de la grille tar
   await page.locator('#modifier').click()
   assert.ok(await form.isVisible())
 })
+
+test('Le film de Nawar reste lisible hors connexion et s’arrête à la fermeture', async t => {
+  const page = await open(t)
+  await page.context().setOffline(true)
+  const fragment = await page.evaluate(async () => {
+    const response = await fetch('media/univeer-nawar.mp4',{headers:{Range:'bytes=0-1'}})
+    return [response.status,(await response.arrayBuffer()).byteLength]
+  })
+  assert.deepEqual(fragment,[206,2])
+  await page.locator('#voir-film').click()
+  const video=page.locator('#projection video')
+  await page.waitForFunction(() => document.querySelector('#projection video').currentTime > 0)
+  assert.equal(await video.evaluate(v=>Math.round(v.duration)),20)
+  await page.locator('#projection .close').click()
+  await page.waitForFunction(() => document.querySelector('#projection video').paused)
+})
