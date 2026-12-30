@@ -1,0 +1,17 @@
+{
+  "name": "univeer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vitrine et application web de jeux immersifs sur mesure à Cannes",
+  "type": "module",
+  "scripts": {
+    "start": "node serveur.mjs",
+    "test": "node --test tests/site.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}
