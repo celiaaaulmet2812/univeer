@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIVEER | Une minute pour jouer</title>
+<style>
+@font-face{font-family:Signature;src:url(../public/media/CormorantInfant-Medium.ttf)}
+@font-face{font-family:Texte;src:url(../public/media/HankenGrotesk.ttf)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:#02151e;display:grid;place-items:center}
+main{width:min(100vw,56.25dvh);aspect-ratio:9/16;position:relative;container-type:inline-size;overflow:hidden}
+section{position:absolute;inset:0;padding:8cqw;background:#022b3a;color:#fdfaf5;display:flex;flex-direction:column;justify-content:space-between;font:400 4.6cqw/1.35 Texte}
+section.clair{color:#022b3a;background:#f6f7f6}
+section.prune{background:#300927}
+section[hidden]{display:none}
+header{display:flex;justify-content:space-between;align-items:center;font-size:3.3cqw;letter-spacing:.07em}
+header img{width:24cqw;filter:brightness(0) invert(1)}
+.clair header img{filter:none}
+h1{font:400 10.1cqw/.98 Signature;letter-spacing:-.04em;margin:0 0 4cqw;text-wrap:balance}
+p{margin:0;max-width:83cqw;text-wrap:pretty}
+.photo{object-fit:cover;height:88cqw;width:100%;margin:2cqw 0}
+.plein{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+section:has(.plein):after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00121e91,transparent 28%,#0314214a 47%,#001421f7 85%)}
+header,div{position:relative;z-index:1}
+.symbole{width:40cqw;filter:brightness(0) invert(1)}
+.signature{width:76cqw;margin:6cqw auto 0;filter:brightness(0) invert(1)}
+.fin div{display:grid;justify-items:center;text-align:center}
+.écran{width:48cqw;margin:1cqw auto;box-shadow:0 2cqw 6cqw #022b3a24}
+.folio{font-size:3.5cqw;line-height:1.55}
+</style>
+<main>
+<section><img class="plein" src="../public/media/banque.jpg"><header>01 / 10<span>1885</span></header><div><h1>Votre banque a un rival.</h1><p>Ce soir, il est assis de l’autre côté de la cloison.</p></div></section>
+<section class="clair"><header><img src="../public/media/mot.svg">02 / 10</header><img class="photo" src="../public/media/enquete.jpg"><div><h1>The Banker</h1><p>Deux équipes. Un budget par banque. À vous de choisir les projets agricoles à financer.</p></div></section>
+<section><img class="plein" src="../public/media/bluff.jpg"><header><img src="../public/media/mot.svg">03 / 10</header><div><h1>La cloison se lève.</h1><p>Le dernier projet coûte trop cher pour une seule banque. Comment convaincre vos rivaux de s’associer ?</p></div></section>
+<section class="clair"><header><img src="../public/media/mot.svg">04 / 10</header><img class="photo" src="../public/media/partie.jpg"><div><h1>Le jeu vient à vous.</h1><p>À Cannes, nous installons un conteneur aménagé sur le lieu de votre séminaire ou de votre réception.</p></div></section>
+<section><img class="plein" src="../public/media/enquete.jpg"><header><img src="../public/media/mot.svg">05 / 10</header><div><h1>Gladis verrouille la sortie.</h1><p>Un joueur à la console. Les autres cherchent des indices. Pour sortir à temps, il faut se parler.</p></div></section>
+<section class="prune"><header><img src="../public/media/mot.svg">06 / 10</header><img class="photo" src="../public/media/bluff.jpg"><div><h1>Un alibi pour deux.</h1><p>Dans Alonis, vous avez une minute pour inventer une histoire. Puis on vous interroge séparément.</p></div></section>
+<section><img class="plein" src="../public/media/souvenirs.jpg"><header><img src="../public/media/mot.svg">07 / 10</header><div><h1>Un souvenir ouvre le coffre.</h1><p>Pour une crémaillère, nous cachons les indices dans vos photos de famille et vos récits de voyage.</p></div></section>
+<section class="clair"><header><img src="../public/media/mot.svg">08 / 10</header><img class="écran" src="../docs/telephone.png"><div><h1>Sept jeux au choix.</h1><p>Sur le site, ouvrez une fiche pour découvrir votre mission.</p></div></section>
+<section><header><img src="../public/media/mot.svg">09 / 10</header><img class="écran" src="../docs/assistant.png"><div><h1>25 invités à Cannes ?</h1><p>L’assistant propose un jeu et prépare votre demande de devis.</p></div></section>
+<section class="fin"><header>CANNES<span>10 / 10</span></header><div><img class="symbole" src="../public/media/symbole.svg"><img class="signature" src="../public/media/mot.svg"></div><div><h1>Et si vous écrivez votre histoire ?</h1></div><p class="folio">Célia Ulmet, Nawar Lafquih et Yasmine Zennouhi<br>IUT Nice Côte d’Azur, campus de Cannes<br>Photos d’illustration sous licence Pexels</p></section>
+</main>
+<script>
+const frames=[...document.querySelectorAll('section')]
+function show(n){frames.forEach((frame,i)=>frame.hidden=i!==n)}
+let n=0
+show(n)
+if(!location.search) setInterval(()=>{n=(n+1)%frames.length;show(n)},6000)
+</script></html>

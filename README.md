@@ -61,6 +61,12 @@ Les [tests](tests/site.test.mjs) couvrent l’accès aux fichiers publics, les t
 
 Voir le [guide de mise en ligne](docs/publication.md) et les [crédits des images et polices](docs/credits.md).
 
+## Pitch vidéo
+
+Ouvrir [le montage vertical](pitch/index.html) directement dans le navigateur. Les dix plans défilent en une minute. Les textes, le minutage et la composition sont dans ce fichier. Les photos et captures réutilisent les ressources déjà présentes dans le dépôt.
+
+Pour exporter une vidéo muette de 1 080 × 1 920 pixels sur Windows, installer les outils de test ci-dessus et FFmpeg, puis exécuter `./pitch/Exporter.ps1` dans PowerShell 7. La sortie est enregistrée dans `dist/UNIVEER-Pitch.mp4`.
+
 ## Équipe
 
 Projet étudiant de l’IUT Nice Côte d’Azur, campus de Cannes.
