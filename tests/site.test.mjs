@@ -70,6 +70,10 @@ test('Accueil, équipe et contact restent lisibles sur mobile, tablette et ordin
 
 test('Les sept fiches mènent au devis du jeu choisi', async t => {
   const page = await open(t, '', 1440)
+  for (const photo of ['camion.jpg','coffre.jpg','enquete.jpg']) {
+    await page.locator('.next').click()
+    await page.locator('.shots img[src$="' + photo + '"]').waitFor()
+  }
   const buttons = page.locator('[data-story]')
   assert.equal(await buttons.count(), 7)
   for (const button of await buttons.all()) {

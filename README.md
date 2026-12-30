@@ -4,6 +4,12 @@
 
 ![Accueil UNIVEER sur ordinateur, avec une enquête à la loupe](docs/accueil.png)
 
+## Déployer sur Vercel
+
+Dans [Vercel](https://vercel.com/new), importer **celiaaaulmet2812/univeer** depuis GitHub et conserver la racine `./`. Le fichier [vercel.json](vercel.json) sélectionne **Other** et publie uniquement `public/`. Aucune installation, compilation ou variable d’environnement à configurer. La branche de production est `main`.
+
+Voir le [guide de publication](docs/publication.md) pour le contrôle du film, des liens et du mode hors connexion.
+
 ## Essayer le site
 
 Ouvrir `public/index.html` dans un navigateur. Les photos, les polices et les scripts sont fournis dans le dépôt. Pour essayer l’application installable et la mise en cache, lancer le serveur local avec Node.js 22 ou plus récent.

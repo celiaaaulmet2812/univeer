@@ -1,5 +1,9 @@
 'use strict'
 
+const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const host = local ? 'local' : location.hostname.endsWith('.netlify.app') ? 'netlify' : 'vercel'
+document.querySelector('[data-host="' + host + '"]').hidden = false
+
 const menu = document.querySelector('.menu')
 const navigation = document.querySelector('#navigation')
 function toggleMenu(open) {
@@ -51,8 +55,8 @@ function setupGallery(gallery) {
   const frame = gallery.querySelector('.shots')
   const slides = [
     ['enquete', frame.firstElementChild.alt],
-    ['partie', 'Quatre amis réunis autour d’une partie de cartes'],
-    ['bluff', 'Deux joueurs comparent leurs cartes']
+    ['camion', 'Le camion UNIVEER de nuit sur une chaussée mouillée'],
+    ['coffre', 'La porte de la salle des coffres, au bout du couloir du conteneur']
   ]
   let index = 0
   function move(step) {

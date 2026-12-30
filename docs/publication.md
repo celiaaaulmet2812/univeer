@@ -7,11 +7,18 @@
 3. Lancer `npm test`. Vérifier aussi les deux exemples, le formulaire de message et l’impression sur un navigateur.
 4. Vérifier les droits de diffusion du portrait d’équipe et valider les mentions légales pour le titulaire et l’hébergeur retenus. Les coordonnées privées du groupe et les documents internes restent hors du dépôt.
 
-## Publication statique
+## Déployer avec Vercel
 
-Le répertoire à publier est **public**. La configuration Netlify est dans `netlify.toml`. Il n’y a aucune commande de compilation. Pour un dépôt manuel, envoyer uniquement le contenu de `public/`, avec `index.html` à la racine de l’archive. Ne pas mettre en ligne le dossier complet du projet.
+1. Dans [New Project](https://vercel.com/new), choisir le compte GitHub qui a accès à `celiaaaulmet2812/univeer`, puis **Import**. Si le dépôt manque, son propriétaire peut autoriser l’application GitHub de Vercel pour ce seul dépôt.
+2. Conserver **Root Directory** sur `./` pour que Vercel lise [vercel.json](../vercel.json). Le préréglage est **Other**. Le dossier de sortie est `public`. L’installation et la compilation sont désactivées. Ne saisir ni commande ni secret.
+3. Choisir **Deploy**. Dans les réglages de production, vérifier que la branche suivie est `main`. Les fichiers de test, la documentation et le pitch restent sur GitHub.
+4. Tester les adresses `/`, `/equipe.html`, `/contact.html` et `/#film`. Avancer dans la vidéo, puis la fermer. Une adresse inconnue doit renvoyer une erreur 404.
 
-Le fichier `public/_headers` désactive l’indexation de la version de travail et fixe les en-têtes HTTP. Sur un autre hébergeur, reproduire ces en-têtes dans sa configuration. Lors de la mise en service définitive, vérifier les mentions et décider de l’indexation avant de retirer la directive `X-Robots-Tag`.
+Les mentions d’hébergement indiquent Vercel sur le domaine de production et Netlify pour une adresse en `.netlify.app`. En cas de migration vers un autre service, mettre à jour les mentions sur les trois pages et le choix de l’hébergeur dans `site.js`.
+
+## Copie de travail Netlify
+
+Le fichier `netlify.toml` publie également `public/`. Le fichier `public/_headers` désactive l’indexation de cette copie et fixe les en-têtes HTTP. Il est exclu de l’envoi à Vercel.
 
 ## Vérification après publication
 

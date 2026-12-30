@@ -1,0 +1,10 @@
+docs/
+pitch/
+tests/
+.github/
+dist/
+node_modules/
+public/_headers
+netlify.toml
+serveur.mjs
+README.md

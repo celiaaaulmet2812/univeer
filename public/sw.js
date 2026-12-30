@@ -1,12 +1,12 @@
 'use strict'
 
 // Changer la version à chaque publication pour renouveler la copie hors connexion.
-const version = 'univeer-v7'
+const version = 'univeer-v9'
 const files = [
   'index.html', 'equipe.html', 'contact.html', 'site.js', 'assistant.js', 'style.css', 'app.webmanifest',
   'media/symbole.svg', 'media/mot.svg', 'media/univeer-180.png', 'media/univeer-192.png', 'media/univeer-512.png',
   'media/HankenGrotesk.ttf', 'media/CormorantInfant-Medium.ttf', 'media/CormorantInfant-MediumItalic.ttf',
-  'media/affiche-univeer.jpg', 'media/univeer-nawar.mp4', 'media/enquete.jpg', 'media/partie.jpg', 'media/bluff.jpg', 'media/banque.jpg', 'media/souvenirs.jpg', 'media/equipe.png'
+  'media/affiche-univeer.jpg', 'media/univeer-nawar.mp4', 'media/enquete.jpg', 'media/camion.jpg', 'media/coffre.jpg', 'media/banque.jpg', 'media/souvenirs.jpg', 'media/equipe.png'
 ]
 const absolute = path => new URL(path, self.registration.scope).href
 const resources = new Map(files.map(path => [absolute(path), absolute(path)]))
