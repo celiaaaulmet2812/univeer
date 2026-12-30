@@ -49,6 +49,8 @@ Le navigateur conserve les pages, les scripts, les images et les polices. Le ser
 | Fichier | Rôle |
 | --- | --- |
 | [index.html](public/index.html) | Accueil, exemples et sept fiches de jeu |
+| [sitemap.xml](public/sitemap.xml) | Adresses de référence des trois pages sur Vercel |
+| [robots.txt](public/robots.txt) | Accès des moteurs de recherche et adresse du plan du site |
 | [equipe.html](public/equipe.html) | Présentation des trois étudiantes |
 | [contact.html](public/contact.html) | Demande de devis, message et récapitulatif |
 | [style.css](public/style.css) | Typographie, écrans mobiles, animations et impression |

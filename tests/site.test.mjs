@@ -54,6 +54,36 @@ test('Vercel publie le site statique et préserve le manifeste et les mises à j
   }
 })
 
+test('Le plan du site reprend les adresses de référence des trois pages', async t => {
+  const site = 'https://univeer.vercel.app/'
+  const robots = await (await fetch(root + 'robots.txt')).text()
+  assert.ok(robots.includes('Sitemap: ' + site + 'sitemap.xml'))
+  assert.doesNotMatch(robots, /^Disallow:\s*\//im)
+  const sitemap = await fetch(root + 'sitemap.xml')
+  assert.match(sitemap.headers.get('content-type'), /xml/)
+  const page = await open(t)
+  const urls = await page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml')
+    return [...doc.querySelectorAll('urlset > url > loc')].map(el => el.textContent)
+  }, await sitemap.text())
+  assert.deepEqual(urls.sort(), [site, site + 'contact.html', site + 'equipe.html'])
+  const titles = new Set()
+  for (const url of urls) {
+    await page.goto(root + url.slice(site.length))
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), url)
+    assert.doesNotMatch(await page.locator('head').innerHTML(), /noindex/i)
+    titles.add(await page.title())
+  }
+  assert.equal(titles.size, urls.length)
+})
+
+test('La rubrique entreprise ouvre le devis de séminaire avec Gladis', async t => {
+  const page = await open(t, '#entreprise')
+  await page.locator('#entreprise a').click()
+  assert.equal(await page.locator('select[name=occasion]').inputValue(), 'Séminaire')
+  assert.equal(await page.locator('select[name=jeu]').inputValue(), 'Gladis')
+})
+
 test('Le serveur ne publie que les fichiers du site', async () => {
   for (const path of ['.git/config','docs/openapi.json','package.json','_headers']) {
     assert.equal((await fetch(root + path)).status, 404)
