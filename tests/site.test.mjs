@@ -49,6 +49,7 @@ test('Accueil, équipe et contact restent lisibles sur mobile, tablette et ordin
   for (const file of ['index.html','equipe.html','contact.html']) {
     await page.goto(root + file)
     assert.equal(await page.locator('h1').count(), 1)
+    assert.equal(await page.locator('link[rel=manifest]').getAttribute('crossorigin'), 'use-credentials')
     assert.ok(await page.locator('meta[name=description]').getAttribute('content'))
     await page.evaluate(async () => {
       await document.fonts.ready
