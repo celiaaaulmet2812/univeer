@@ -1,0 +1,38 @@
+# Dépendances et sorties locales
+node_modules/
+coverage/
+playwright-report/
+test-results/
+dist/
+*.log
+*.tmp
+*.bak
+
+# Réglages, hébergement et secrets
+.env
+.env.*
+!.env.example
+.netlify/
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documents de travail et exécutables
+*.docx
+*.xlsx
+*.pdf
+*.pptx
+*.zip
+*.exe
+*.dll
+*.bundle
+*.psd
+*.ai

@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "UNIVEER",
+  "short_name": "UNIVEER",
+  "lang": "fr",
+  "description": "Sept jeux immersifs pour votre séminaire ou votre réception.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#022b3a",
+  "background_color": "#f5f8fa",
+  "icons": [
+    {
+      "src": "media/univeer-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/univeer-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "media/univeer-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Les jeux",
+      "url": "./index.html#jeux"
+    },
+    {
+      "name": "Devis et contact",
+      "url": "./contact.html"
+    }
+  ]
+}

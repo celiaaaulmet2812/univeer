@@ -1,0 +1,353 @@
+@font-face{font-family:Cormorant;src:url(media/CormorantInfant-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(media/CormorantInfant-MediumItalic.ttf);font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(media/HankenGrotesk.ttf);font-weight:100 900;font-display:swap}
+:root {
+  --ink:#022b3a;
+  --ivory:#fdfaf5;
+  --wine:#2d0320;
+  --mist:#e3ecf2;
+  --lilac:#f2eff4;
+  --rule:rgb(2 43 58 / .27);
+  --paper:#f5f8fa;
+  --pad:5vw;
+  --gutter:7.6vw;
+  --head:clamp(94px,12vh,132px);
+  --serif:Cormorant,Georgia,serif;
+}
+* { box-sizing:border-box }
+html {scroll-behavior:smooth;scroll-padding-top:12px}
+body {margin:0;color:var(--ink);background:var(--paper);font:400 16px/1.66 "Hanken Grotesk",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg {display:block}
+img {width:100%;height:auto;object-fit:cover}
+svg {width:20px;fill:none;stroke:currentColor;stroke-width:1.35}
+button,input,textarea,select {font:inherit;color:inherit}
+button {border:0;background:transparent;padding:0;cursor:pointer}
+a {color:inherit;text-decoration:none}
+button,a {touch-action:manipulation}
+a,button {transition:color .25s,background-color .3s,border-color .3s}
+:focus-visible {outline:2px solid currentColor;outline-offset:6px}
+::selection {background:var(--ink);color:var(--ivory)}
+h1,h2,p,figure,dl,dd {margin:0}
+h1,h2 {font:500 clamp(54px,6.3vw,118px)/.93 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+em {font-weight:500;letter-spacing:-.026em}
+p {max-width:45ch;text-wrap:pretty}
+[hidden],.menu,.mobile-home,.mobile-contact,.mobile-chat {display:none!important}
+.skip {position:fixed;z-index:20;clip-path:inset(50%);top:0;background:var(--ink);color:var(--ivory);padding:12px}
+.skip:focus {clip-path:none;top:14px;left:14px}
+.eyebrow,.scroll {font-size:14px;font-weight:500;line-height:1.45}
+.eyebrow {display:flex;align-items:center;gap:18px}
+.eyebrow:before {content:"";width:42px;height:1px;background:currentColor}
+.cta,.text-link,.contact-top {display:inline-flex;align-items:center;justify-content:center;gap:22px;font-size:14px;font-weight:500}
+.cta {background:var(--ink);color:var(--ivory);min-height:59px;padding:14px 28px;gap:34px}
+.cta svg {width:32px}
+.cta:hover {background:var(--wine)}
+.cta svg,.text-link svg,.contact-top svg,.scroll svg {transition:transform .4s cubic-bezier(.15,.7,.25,1)}
+.cta:hover svg {transform:translateX(6px)}
+.text-link,.contact-top {border-bottom:1px solid;padding:7px 0}
+.text-link svg,.contact-top svg {width:17px}
+.text-link:hover svg,.contact-top:hover svg {transform:translate(3px,-3px)}
+.brand {display:inline-flex;align-items:center;gap:9px;justify-self:start}
+.orbit,.word {display:block;flex-shrink:0;background:no-repeat center / contain}
+.orbit {width:63px;aspect-ratio:378/278;background-image:url(media/symbole.svg)}
+.word {width:119px;aspect-ratio:434/86;background-image:url(media/mot.svg)}
+.top {height:var(--head);display:flex;align-items:center;position:relative;z-index:3;padding:0 var(--pad);font-size:14px;font-weight:500}
+.home .top {position:absolute;inset:0 0 auto}
+.top nav {display:flex;gap:clamp(22px,3vw,68px);margin-left:auto;margin-right:6vw}
+.top nav a,footer a:not(.brand),footer button,.foot-cover button {position:relative;padding:10px 0}
+.top nav a:after,footer a:not(.brand):after,footer button:after,.foot-cover button:after {position:absolute;content:"";left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.top nav a:hover:after,.top nav a[aria-current]:after,footer a:not(.brand):hover:after,footer button:hover:after,.foot-cover button:hover:after {transform:scaleX(1)}
+.home .top nav {margin-left:auto;margin-right:49vw}
+.home .contact-top {position:absolute;right:var(--pad);color:var(--ivory)}
+.contact-top {gap:24px}
+/* Le pli de l’invitation */
+.cover {min-height:max(700px,100svh);display:grid;grid-template-columns:52% 48%;position:relative}
+.intro {align-self:center;padding:calc(var(--head) + 35px) 2vw calc(var(--head) + 26px) var(--gutter)}
+.intro h1 {font-size:clamp(82px,min(8.7vw,15vh),178px);margin:0 0 clamp(22px,3.8vh,50px);line-height:.9}
+.intro h1 span {color:var(--wine)}
+.description {font-size:clamp(16px,1.22vw,21px);line-height:1.75;max-width:min(36vw,42ch);text-wrap:balance}
+.intro .cta {margin-top:clamp(26px,4.5vh,50px)}
+.gallery {position:relative;background:var(--ink);isolation:isolate;overflow:hidden;color:var(--ivory);touch-action:pan-y pinch-zoom}
+.shots,.shots img,.gallery:after {position:absolute;inset:0;width:100%;height:100%}
+.shots img {filter:saturate(.8);user-select:none}
+.gallery:after {content:"";pointer-events:none;background:linear-gradient(to bottom,rgba(0,20,30,.6),transparent 25%,transparent 68%,rgba(0,22,32,.72))}
+.controls,.foot-cover {position:absolute;bottom:calc(var(--head) / 2 - 24px);z-index:1;display:flex;align-items:center;height:48px}
+.controls {left:4vw;right:var(--pad);gap:12px}
+.count {margin-right:auto;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.track {background:#ffffff60;width:clamp(70px,8vw,130px);height:1px}
+.track:after {content:"";display:block;width:33.333%;height:1px;background:var(--ivory);transition:transform .6s}
+.gallery[data-index="1"] .track:after {transform:translateX(100%)}
+.gallery[data-index="2"] .track:after {transform:translateX(200%)}
+.controls button {display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;width:48px;height:48px}
+.controls button:hover {background:var(--ivory);color:var(--ink)}
+.controls svg {width:25px}
+.prev svg {transform:rotate(180deg)}
+.foot-cover {left:var(--gutter);right:calc(48vw + var(--pad));justify-content:space-between}
+.scroll,.foot-cover button {display:flex;align-items:center;gap:12px}
+.scroll {font-size:14px}
+.scroll svg {width:25px;transform:rotate(90deg)}
+.scroll:hover svg {transform:translateY(4px) rotate(90deg)}
+.foot-cover button {font-size:14px;font-weight:500}
+.foot-cover button svg {width:22px}
+.seal {position:absolute;top:72%;left:52%;transform:translate(-50%,-50%);width:clamp(116px,10.1vw,184px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--ink);z-index:1}
+.seal svg {width:96%;fill:currentColor;stroke:none;font:500 9px "Hanken Grotesk",sans-serif;letter-spacing:1.65px;animation:rotate 68s linear infinite}
+.seal .orbit {position:absolute;width:55%}
+@keyframes rotate {to {transform:rotate(360deg)}}
+@keyframes arrive {from {opacity:0;transform:translateY(16px)} to {opacity:1;transform:none}}
+.intro h1,.team-page h1,.invitation h1 {animation:arrive .65s ease-out}
+.intro .description,.intro .cta {animation:arrive .65s .12s ease-out backwards}
+.examples,.directory,.team-page,.contact-page {display:grid;align-items:center;padding:clamp(86px,9vw,180px) var(--gutter);gap:9vw;grid-template-columns:1fr 1fr}
+.examples {background:var(--ink);color:var(--ivory);scroll-margin-top:-12px}
+.example-visual img {aspect-ratio: .95;object-position:center;animation:arrive .6s}
+.stories .eyebrow {color:var(--mist)}
+.stories h2 {margin:44px 0 25px}
+.stories article {animation:arrive .5s}
+.stories p+p {margin-top:14px}
+.stories .text-link {margin-top:30px}
+.switch {display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:36px;font-size:14px;font-weight:500}
+.switch a,.switch button {padding:10px 0;border-bottom:2px solid transparent;opacity:.72}
+.switch :is([aria-pressed=true],[aria-current],a:hover,button:hover) {border-color:currentColor;opacity:1}
+.stories .switch {border-color:#ffffff60;margin-top:35px}
+.directory {grid-template-columns:.85fr 1.15fr;align-items:start}
+.directory h2,.team-page h1,.invitation h1 {margin:0 0 32px}
+.directory p:not(.eyebrow) {max-width:38ch}
+.games button {width:100%;display:flex;align-items:center;text-align:left;padding:17px 0;border-top:1px solid var(--rule)}
+.games button:last-child {border-bottom:1px solid var(--rule)}
+.games span {font:500 clamp(32px,3.1vw,60px)/1.1 var(--serif);letter-spacing:-.03em;transition:transform .35s ease}
+.games small {margin-left:auto;font-size:13px;font-weight:500}
+.games svg {margin-left:28px;width:18px;transition:transform .35s}
+.games button:hover span {transform:translateX(10px)}
+.games button:hover svg {transform:translateY(-3px)}
+#scenario {width:520px;padding:clamp(28px,4vw,60px)}
+#scenario .close {position:absolute;top:14px;right:14px}
+#scenario h2 {font-size:clamp(50px,5.2vw,86px);margin:38px 0 24px;color:var(--wine)}
+#scenario .text-link {margin-top:32px}
+.outro {background:var(--lilac);padding:8vw 6vw;text-align:center;color:var(--wine)}
+.outro h2 {margin:36px 0}
+footer {padding:50px var(--pad);display:flex;flex-wrap:wrap;align-items:center;gap:2.3vw;font-weight:500;font-size:13px}
+footer .brand {margin-right:auto}
+footer .orbit {width:45px}
+footer .word {width:96px}
+/* L’équipe et les demandes */
+.team-page,.contact-page {padding:4.5vw var(--gutter) clamp(70px,7vw,138px);min-height:calc(100svh - var(--head))}
+.team footer,.contact footer {background:var(--mist)}
+.team-page {grid-template-columns: .9fr 1.1fr}
+.team-page img {max-height:76vh;min-height:500px;object-position:50% 32%;filter:saturate(.75)}
+.team-page h1,.invitation h1 {font-size:clamp(62px,5.8vw,130px)}
+.team-page dl {margin:36px 0}
+.team-page dl div {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.team-page dl div:last-child {border-bottom:1px solid var(--rule)}
+.team-page dt {font:500 clamp(24px,2.1vw,40px)/1.12 var(--serif);letter-spacing:-.03em}
+.team-page dd {font-size:14px;font-weight:500;text-align:right}
+.contact-page {grid-template-columns:.8fr 1.2fr;align-items:start;gap:7vw}
+.invitation p {max-width:31ch}
+.invitation button {margin-top:42px}
+.invitation button svg {width:23px}
+.request .switch {margin-bottom:34px}
+.fields {display:grid;grid-template-columns:1fr 1fr;gap:23px 26px;margin-bottom:24px}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {position:absolute;width:1px;height:1px;overflow:hidden}
+label {font-weight:600;display:block;font-size:12px;min-width:0}
+input,select,textarea {background:transparent;display:block;width:100%;min-width:0;max-width:100%;border:0;border-bottom:1px solid var(--rule);border-radius:0;font:400 15px/1.5 "Hanken Grotesk",sans-serif;padding:9px 0 11px;outline:none}
+input,select {height:46px}
+input::placeholder,textarea::placeholder {color:#57696c;opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible {border-color:var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+select {cursor:pointer}
+select option {background:var(--ivory)}
+textarea {resize:vertical;min-height:76px}
+.request .cta {margin-top:30px}
+.request .cta:disabled {opacity:.76;cursor:progress}
+.request .cta:disabled svg {display:none}
+.request .cta:disabled:after,.loading:after {content:"";display:inline-block;width:14px;height:14px;border:1px solid currentColor;border-left-color:transparent;border-radius:50%;animation:rotate .7s linear infinite}
+.request small,dialog small {display:block;margin-top:14px;font-size:12px;line-height:1.55}
+#confirmation {animation:arrive .45s}
+#confirmation h2 {font-size:clamp(48px,4vw,85px);margin:26px 0;overflow-wrap:anywhere}
+#confirmation dl {margin:26px 0;display:grid;grid-template-columns:130px 1fr;gap:7px 10px;font-size:14px}
+#confirmation dd {overflow-wrap:anywhere;white-space:pre-wrap}
+#confirmation dt {font-weight:600}
+.actions {display:flex;gap:30px}
+/* Conversation */
+body:has(dialog[open]) {overflow:hidden}
+dialog {background:var(--ivory);color:var(--ink);border:0;padding:38px;max-width:min(550px,92vw);max-height:90svh}
+dialog[open] {animation:arrive .3s ease-out}
+dialog::backdrop {background:rgba(1,17,25,.5)}
+.reset,.close {width:44px;height:44px;display:grid;place-items:center}
+#installation .close,#mentions .close {position:absolute;top:15px;right:15px}
+.mobile-install,.print-only {display:none}
+#installation {width:485px;padding:clamp(26px,5vw,46px)}
+#installation h2 {font-size:clamp(33px,5vw,46px);margin:24px 0 18px}
+#hors-ligne:not(:empty) {margin-top:22px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
+#mentions {width:580px;padding:clamp(24px,5vw,46px);overflow-wrap:anywhere}
+#mentions h2 {font-size:clamp(34px,5vw,50px);padding-right:26px}
+#mentions h3 {font:500 27px/1.1 var(--serif);margin:25px 0 6px}
+#mentions p {font-size:15px;margin:0 0 10px}
+#mentions a,.privacy button,#chat small button {text-decoration:underline;text-underline-offset:3px}
+.privacy {font-size:13px;margin-top:14px;color:#425b64}
+#chat {position:fixed;inset:auto 25px 25px auto;margin:0;width:420px;padding:0 20px}
+#chat header {display:flex;align-items:center;gap:13px;background:var(--ink);color:var(--ivory);margin-inline:-20px;padding:11px 12px 11px 22px}
+#chat .orbit {width:44px;filter:brightness(0) invert(1)}
+#chat h2 {font:500 14px "Hanken Grotesk";letter-spacing:.13em;margin-right:auto}
+#chat small {margin:0;padding:10px 4px 17px;color:#425b64;font-size:12px}
+.messages {padding:24px 4px;min-height:min(340px,45svh);max-height:54svh;overflow:auto;font-size:14px}
+.messages p {margin-bottom:18px;overflow-wrap:anywhere;white-space:pre-line}
+.messages a {display:block;width:fit-content;margin-top:7px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.messages .visitor {margin-left:auto;background:var(--mist);padding:10px 13px;width:fit-content}
+.choices {display:flex;flex-wrap:wrap;gap:8px}
+.choices button {font-weight:500;padding:9px 12px;border:1px solid var(--rule);text-align:left;font-size:13px}
+.choices button:only-child {font-size:14px}
+#chat .reset:hover,#chat .close:hover {background:#ffffff1a}
+.choices button:hover {border-color:currentColor}
+#question {display:flex;align-items:center;gap:13px;margin:0 3px;border-block:1px solid var(--rule)}
+#question input {border:none}
+#question button {min-width:44px;height:52px}
+#question svg {width:31px}
+@media(min-width:1800px){
+  body {font-size:18px}
+  .top,.cta,.text-link,.contact-top {font-size:16px}
+}
+@media(max-width:1130px){
+  :root {--gutter:5vw;--pad:4vw}
+  .top nav {gap:24px;font-size:13px}
+  .home .top nav {margin-right:47vw}
+  .brand {gap:6px}
+  .orbit {width:48px}
+  .word {width:106px}
+  .intro h1 {font-size:8.9vw}
+  .description {max-width:38vw}
+  .examples,.directory,.team-page,.contact-page {gap:6vw}
+  .team-page dl div {display:block}
+  .team-page dd {text-align:left}
+  .contact-page {grid-template-columns:.8fr 1.2fr}
+  footer {gap:2.5vw;font-size:12px}
+}
+@media(max-width:900px){
+  :root {--head:80px;--pad:5vw}
+  .top,.home .top {display:flex;justify-content:space-between;position:relative;background:var(--ivory)}
+  .top .brand {position:absolute;left:50%;transform:translateX(-50%)}
+  .top nav,.home .top nav {display:none;margin:0;position:absolute;inset:100% 0 auto;background:var(--ivory);padding:12px var(--pad) 34px;border-bottom:1px solid var(--rule);font:500 32px/1.2 var(--serif);box-shadow:0 20px 20px -20px #022b3a26}
+  .top nav.open {display:grid;gap:0;animation:arrive .3s}
+  .top nav a {width:fit-content}
+  .mobile-install:not([hidden]) {display:block;text-align:left;width:fit-content;margin-top:12px;font:500 15px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:5px}
+  .mobile-home,.mobile-contact,.mobile-chat,.menu {display:flex!important}
+  .menu,.mobile-chat {align-items:center;width:44px;height:44px}
+  .mobile-chat {justify-content:flex-end}
+  .mobile-chat svg,.menu svg {width:25px}
+  .menu[aria-expanded=false] svg:last-child,.menu[aria-expanded=true] svg:first-child,.contact-top {display:none}
+  .cover {min-height:max(630px,calc(100svh - var(--head)))}
+  .intro {padding-block:70px 115px}
+  .intro .cta {padding-inline:20px;gap:20px;font-size:13px}
+
+  .description {font-size:14px;max-width:37vw}
+  .foot-cover {right:51vw}
+  .seal {width:92px}
+  .controls button {width:43px;height:43px}
+  .examples,.directory,.team-page,.contact-page {padding-block:70px}
+  .examples {grid-template-columns:.82fr 1.18fr}
+  .example-visual img {aspect-ratio:.63}
+  .directory {grid-template-columns:.7fr 1fr}
+  .games small {display:none}
+  .stories .switch,.request .switch {gap:22px;font-size:13px}
+  .invitation h1,.team-page h1 {font-size:6.4vw}
+  .contact-page {grid-template-columns:.75fr 1.25fr;gap:4vw}
+  footer {display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+  footer .brand {grid-column:span 2;margin-bottom:18px}
+  footer a,footer button {justify-self:start;text-align:left}
+  footer {padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  :root {--gutter:6.1vw;--pad:6.1vw;--head:68px}
+  .cover {display:flex;flex-direction:column;min-height:0}
+  .gallery {order:-1;height:clamp(225px,42svh,97vw)}
+  .shots img {object-position:50% 49%}
+  .gallery:after {background:linear-gradient(transparent 65%,rgba(0,20,30,.62))}
+  .controls {left:var(--pad);right:var(--pad);bottom:25px;gap:6px;height:44px}
+  .count {gap:10px;font-size:12px}
+  .controls button {width:44px;height:44px;background:rgba(2,43,58,.28)}
+  .seal {width:84px;left:auto;top:clamp(225px,42svh,97vw);right:var(--pad);transform:translateY(-22%)}
+  .intro {padding:clamp(44px,6svh,60px) var(--gutter) 42px}
+  .intro h1 {margin:0 0 18px;font-size:clamp(58px,16vw,86px);line-height:.91}
+  .intro h1 span {letter-spacing:-.035em}
+  .intro h1 {width:fit-content}
+
+  .eyebrow:before {width:26px}
+  .description {max-width:39ch;font-size:14px;line-height:1.65}
+  .intro .cta,.cta {min-height:54px;margin-top:24px;padding-inline:22px;gap:26px;font-size:13px}
+  .foot-cover {display:none}
+  .examples,.directory,.team-page,.contact-page {grid-template-columns:1fr;gap:35px;padding:56px var(--gutter)}
+  .examples {display:flex;flex-direction:column;align-items:stretch}
+  .example-visual img {aspect-ratio:1.45}
+  .stories .switch {margin-top:21px}
+  .stories h2 {margin-top:26px}
+  .directory h2,.team-page h1,.invitation h1 {margin:21px 0}
+  .directory h2 br,.team-page h1 br,.invitation h1 br {display:none}
+  .team-page h1,.invitation h1 {font-size:clamp(48px,12vw,70px)}
+  .directory h2,.outro h2 {font-size:clamp(40px,11vw,62px)}
+  .games small {display:inline}
+  .games small {font-size:12px;letter-spacing:0}
+  .games svg {margin-left:12px}
+  .outro {padding:66px 20px}
+  .outro h2 {margin:26px 0}
+  .team-page {padding-top:12px}
+  .team-page img {min-height:0;max-height:460px;aspect-ratio: .95;object-position:50% 23%}
+  .team-page dl {margin:22px 0}
+  .contact-page {padding-top:32px;gap:28px}
+  .invitation p {max-width:100%}
+  .invitation .text-link {display:none}
+  .fields {gap:18px 14px}
+  .request .switch {margin-bottom:26px}
+  .request input,.request select,.request textarea,#question input {font-size:16px}
+  .request label {font-size:12px}
+  #chat {inset:auto 0 0;width:100%;max-width:100%;max-height:95svh}
+  .messages {min-height:min(350px,48svh);max-height:calc(94dvh - 180px)}
+  #chat {max-height:96dvh}
+  footer {padding-block:36px}
+  p {font-size:15px}
+}
+@media(max-width:460px){
+  .fields {grid-template-columns:1fr}
+  .request .switch {gap:17px;font-size:12px}
+  .invitation h1 {font-size:12vw}
+
+}
+@media(max-width:360px){
+  .seal {width:70px}
+
+  .games small {display:none}
+}
+@media(max-width:700px) and (max-height:740px) {
+  .gallery {height:35svh}
+  .seal {top:35svh;width:72px}
+  .intro {padding-top:32px;padding-bottom:32px}
+  .intro h1 {font-size:min(15.7vw,9.3svh);margin-bottom:14px}
+  .intro .cta {margin-top:16px}
+}
+@media(min-width:701px) and (max-width:900px) {
+  .intro .cta {gap:12px}
+  .intro .cta svg {width:22px}
+  .foot-cover {right:52%}
+  .foot-cover button {font-size:13px;gap:6px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  ::view-transition-old(root) {animation-duration:.16s}
+  ::view-transition-new(root) {animation-duration:.3s}
+}
+@media(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+  *,*:after,*:before {animation:none!important;transition:none!important}
+}
+@media print{
+  @page {size:A4;margin:22mm}
+  .print-only {display:block;max-width:none;margin:26px 0;font-size:10pt;border-top:1px solid var(--rule);padding-top:18px;color:var(--ink);break-inside:avoid}
+  #confirmation .orbit {display:inline-block;width:54px;vertical-align:middle}
+  #confirmation .word {display:inline-block;border:0;padding:0;margin:0 0 0 12px;vertical-align:middle}
+  #confirmation .print-title {font:500 30pt/1.1 var(--serif);letter-spacing:-.03em;padding-top:24px}
+  #reponse,#confirmation h2 {display:none}
+  #confirmation dl {grid-template-columns:160px minmax(0,1fr);gap:0 12px;font-size:11pt}
+  #confirmation dt,#confirmation dd {border-bottom:1px solid var(--rule);padding:10px 0}
+  #confirmation dt {color:var(--ink)}
+  #confirmation {animation:none}
+  #confirmation dl + p {border:0;padding:0}
+  .top,.switch,.actions,footer,.invitation,#demande {display:none}
+  .contact-page {display:block;padding:0}
+  body {background:white;color:black}
+}
